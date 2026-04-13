@@ -1,0 +1,126 @@
+.board-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 0;
+  background-color: #dcb35c;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.board-row {
+  display: contents;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  background-color: #dcb35c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.cell:hover {
+  background-color: #e8c878;
+}
+
+.cell.winning-cell {
+  background-color: #a8e6cf;
+}
+
+/* 棋盘线 */
+.cell::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: #8b6914;
+  transform: translateY(-50%);
+}
+
+.cell::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #8b6914;
+  transform: translateX(-50%);
+}
+
+/* 棋子 */
+.piece {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.piece.black {
+  background: radial-gradient(circle at 30% 30%, #666, #000);
+}
+
+.piece.white {
+  background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+  border: 1px solid #999;
+}
+
+.winning-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #000;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 0 3px #fff;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+  .cell {
+    width: 22px;
+    height: 22px;
+  }
+
+  .piece {
+    width: 18px;
+    height: 18px;
+  }
+
+  .winning-marker {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .cell {
+    width: 18px;
+    height: 18px;
+  }
+
+  .piece {
+    width: 14px;
+    height: 14px;
+  }
+}
